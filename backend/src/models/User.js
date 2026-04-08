@@ -12,13 +12,15 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: true,
+    required: false,
   },
   role: {
     type: String,
     enum: ['admin', 'staff'],
     default: 'admin',
-  }
+  },
+  resetPasswordCode: String,
+  resetPasswordExpires: Date,
 }, { timestamps: true });
 
 module.exports = mongoose.model('User', userSchema);

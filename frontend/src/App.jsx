@@ -11,6 +11,8 @@ import Inventory from './pages/Inventory';
 import Sales from './pages/Sales';
 import Products from './pages/Products';
 import Billing from './pages/Billing';
+import ForgotPassword from './pages/ForgotPassword';
+import GoogleSuccess from './pages/GoogleSuccess';
 
 const ProtectedRoute = ({ children }) => {
   const { user } = React.useContext(AuthContext);
@@ -29,6 +31,8 @@ function App() {
               {/* Public Routes */}
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/google-success" element={<GoogleSuccess />} />
               
               {/* Private Routes */}
               <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />

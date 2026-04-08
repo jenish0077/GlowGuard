@@ -78,6 +78,12 @@ const Login = () => {
             error={errors.password?.message}
           />
 
+          <div style={{ textAlign: 'right', marginBottom: '1rem' }}>
+            <Link to="/forgot-password" style={{ color: 'var(--primary)', fontSize: '0.85rem' }}>
+              Forgot Password?
+            </Link>
+          </div>
+
           <button 
             type="submit" 
             className="btn btn-primary" 
@@ -87,6 +93,31 @@ const Login = () => {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        <div style={{ margin: '1.5rem 0', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border)' }}></div>
+          <span style={{ fontSize: '0.8rem', color: 'var(--text-light)' }}>OR</span>
+          <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border)' }}></div>
+        </div>
+
+        <button 
+          onClick={() => window.location.href = `${import.meta.env.VITE_API_URL || 'http://localhost:4000/api'}/auth/google`}
+          className="btn" 
+          style={{ 
+            width: '100%', 
+            padding: '0.75rem', 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center', 
+            gap: '0.75rem',
+            backgroundColor: 'white',
+            border: '1px solid var(--border)',
+            color: 'var(--text-dark)'
+          }}
+        >
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" style={{ width: '18px' }} />
+          Continue with Google
+        </button>
 
         <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.9rem', color: 'var(--text-light)' }}>
           Don't have an account? <Link to="/register" style={{ color: 'var(--primary)', fontWeight: 600 }}>Register</Link>

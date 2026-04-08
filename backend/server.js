@@ -1,10 +1,28 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const passport = require('passport');
+const session = require('express-session');
 
 dotenv.config();
 
+// Passport config
+require('./src/config/passportConfig')(passport);
+
 const app = express();
+
+// Session middleware (required for passport)
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || 'glowguard_secret',
+    resave: false,
+    saveUninitialized: false,
+  })
+);
+
+// Passport middleware
+app.use(passport.initialize());
+app.use(passport.session());
 
 // CORS Middleware (manual setup for Express 5 compatibility)
 app.use((req, res, next) => {
@@ -34,12 +52,12 @@ app.get('/', (req, res) => {
 const path = require('path');
 
 // Import Routes
-app.use('/api/auth', require('./routes/authRoutes'));
-app.use('/api/products', require('./routes/productRoutes'));
-app.use('/api/sales', require('./routes/saleRoutes'));
+app.use('/api/auth', require('./src/routes/authRoutes'));
+app.use('/api/products', require('./src/routes/productRoutes'));
+app.use('/api/sales', require('./src/routes/saleRoutes'));
 
 // Serve uploads folder statically
-app.use('/uploads', express.static(path.join(__dirname, '/uploads')));
+app.use('/uploads', express.static(path.join(__dirname, '/src/uploads')));
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
